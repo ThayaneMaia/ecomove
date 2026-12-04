@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#424B32">
+<title>EcoMove | Mobilidade urbana</title>
+<style>
+:root{
+ --olive:#6B705C; --olive-dark:#424B32; --olive-deep:#303927;
+ --olive-light:#E7E8DC; --olive-pale:#F3F3EB; --sage:#A3A78A;
+ --terracotta:#B66A4B; --cream:#F7F5EF; --white:#FFFFFF;
+ --text:#25291F; --muted:#777B6D; --line:#E2E2D8; --success:#527A4B;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(140deg,#EEEFE6,#F8F7F2);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{background:var(--olive-dark);color:white;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:23px;font-weight:850;letter-spacing:-.7px}.brand small{display:block;font-size:10px;font-weight:600;letter-spacing:1.5px;opacity:.82}
+.header-right{text-align:right;font-size:11px;color:#E9E9DD}.header-right strong{display:block;font-size:15px;color:white}
+main{max-width:510px;margin:22px auto;padding:0 13px 30px}
+.phone{background:var(--white);border:1px solid #DDDED3;border-radius:29px;overflow:hidden;box-shadow:0 16px 48px #30392720}
+.app-top{background:var(--olive);color:white;padding:15px 19px;display:flex;justify-content:space-between;align-items:center}
+.app-top .eyebrow{font-size:10px;letter-spacing:1px;opacity:.85}.app-top .app-name{font-size:20px;font-weight:850}.balance{text-align:right;font-size:11px;opacity:.9}.balance b{display:block;font-size:17px;color:white}
+.screen{background:var(--cream);padding:17px;min-height:555px}
+.hidden{display:none!important}
+h1{font-size:23px;line-height:1.15;margin:0 0 4px;letter-spacing:-.5px}
+h2{font-size:19px;margin:0 0 10px;letter-spacing:-.3px}
+h3{font-size:15px;margin:0 0 7px}
+p{line-height:1.45}
+.muted{color:var(--muted);font-size:12px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #3039270A}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{background:var(--olive-light);color:var(--olive-deep);font-size:10px;font-weight:800;padding:6px 9px;border-radius:30px;white-space:nowrap}
+.btn{border:0;border-radius:13px;background:var(--olive-dark);color:white;padding:12px 15px;font-weight:800;width:100%;margin-top:10px;transition:transform .12s,background .12s}
+.btn:hover{background:var(--olive-deep)}.btn:active{transform:scale(.985)}
+.btn.secondary{background:var(--olive-light);color:var(--olive-deep)}
+.btn.terra{background:var(--terracotta);color:white}
+.btn.small{width:auto;padding:8px 11px;font-size:12px;margin:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--terracotta);outline-offset:2px}
+.map{height:232px;border-radius:17px;position:relative;overflow:hidden;background:#E5E7D9;background-image:linear-gradient(35deg,transparent 46%,#fff 47%,#fff 51%,transparent 52%),linear-gradient(115deg,transparent 42%,#fff 43%,#fff 47%,transparent 48%),linear-gradient(90deg,transparent 65%,#D3D8C2 66%,#D3D8C2 74%,transparent 75%)}
+.road{position:absolute;background:#fff;border:1px solid #E1E3D8;border-radius:20px;transform:rotate(-20deg);height:15px;width:130%;left:-12%;top:38%}
+.pin{position:absolute;border:2px solid white;background:var(--olive-dark);color:white;border-radius:50%;width:42px;height:42px;font-size:18px;box-shadow:0 3px 9px #0002}
+.pin:hover{background:var(--terracotta)}
+.map-label{position:absolute;font-size:10px;font-weight:800;color:#596348;letter-spacing:.3px}
+.bike-art{font-size:55px;text-align:center;padding:10px}
+.stat{background:var(--olive-pale);border:1px solid #E4E4D8;border-radius:13px;padding:11px;text-align:center;flex:1}
+.grid{display:flex;gap:9px;margin:12px 0}
+.price{font-size:25px;color:var(--olive-dark);font-weight:900;letter-spacing:-.6px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:8px 5px 10px;background:white}
+.nav button{border:0;background:white;color:#858779;font-size:11px;padding:4px 2px;border-radius:10px}
+.nav button.active{color:var(--olive-dark);font-weight:900;background:var(--olive-pale)}
+.nav b{display:block;font-size:20px;margin-bottom:3px}
+.input{width:100%;border:1px solid #DADBCD;border-radius:11px;background:white;padding:11px;color:var(--text)}
+.qr{width:126px;height:126px;margin:14px auto;background:repeating-conic-gradient(#303927 0% 25%,white 0% 50%);background-size:13px 13px;border:8px solid white;outline:1px solid #ddd}
+.progress{height:9px;background:#E4E5D9;border-radius:20px;overflow:hidden}.progress span{height:100%;display:block;background:var(--olive);border-radius:20px}
+.modal{position:fixed;inset:0;background:#20251BCC;display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modalbox{background:white;border-radius:23px;padding:22px;width:100%;max-width:350px;text-align:center;box-shadow:0 18px 55px #0003}
+.modalbox .modal-icon{font-size:37px;margin-bottom:7px}
+.choice{display:flex;align-items:center;gap:10px;text-align:left;padding:11px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+.choice:has(input:checked){border-color:var(--olive);background:var(--olive-pale)}
+.notice{background:#F1EDE2;border-left:4px solid var(--terracotta);padding:10px 12px;border-radius:8px;font-size:11px;color:#615548}
+.empty{text-align:center;padding:45px 15px}
+.empty .symbol{font-size:50px;margin-bottom:10px}
+footer{text-align:center;color:#888B7D;font-size:10px;padding:12px}
+@media(max-width:540px){header{padding:12px 15px}.brand{font-size:21px}main{margin:12px auto}.screen{min-height:530px;padding:15px}.phone{border-radius:24px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">🌿 EcoMove<small>MOBILIDADE URBANA SUSTENTÁVEL</small></div>
+ <div class="header-right">Mobilidade compartilhada<strong>São Paulo · SP</strong></div>
+</header>
+<main>
+<div class="phone">
+ <div class="app-top">
+  <div><div class="eyebrow">BEM-VINDA À</div><div class="app-name">EcoMove</div><div class="eyebrow">Sua cidade, em movimento.</div></div>
+  <div class="balance">SALDO ECOCRÉDITOS<b id="balance">120 EC</b></div>
+ </div>
+ <div class="screen">
+  <section id="home">
+   <div class="row"><div><div class="muted">Olá! 👋</div><h1>Vamos pedalar?</h1></div><span class="pill">● Área atendida</span></div>
+   <div class="row" style="margin:13px 0 8px"><b>Encontre sua bicicleta</b><span class="muted">3 disponíveis</span></div>
+   <div class="map">
+    <div class="road"></div><span class="map-label" style="top:12%;left:8%">PARQUE CENTRAL</span><span class="map-label" style="bottom:10%;right:7%">CENTRO</span>
+    <button type="button" class="pin" data-bike="1" aria-label="Selecionar EcoMove E01" style="top:32%;left:24%">🚲</button>
+    <button type="button" class="pin" data-bike="2" aria-label="Selecionar EcoMove E02" style="top:58%;left:60%">🚲</button>
+    <button type="button" class="pin" data-bike="3" aria-label="Selecionar EcoMove E03" style="top:15%;left:73%">🚲</button>
+    <span style="position:absolute;bottom:7px;left:8px;background:white;padding:5px 8px;border-radius:8px;font-size:10px">📍 Região central</span>
+   </div>
+   <div class="row" style="margin-top:15px"><b>Bicicletas próximas</b><span class="muted">Ordenadas por distância</span></div>
+   <div id="bikeList">
+    <button type="button" class="card row bike-option" data-bike="1" style="width:100%;text-align:left"><span style="font-size:29px">🚲</span><span style="flex:1"><b>EcoMove E01</b><span class="muted" style="display:block">180 m · Estação Parque</span></span><span class="pill">92% bateria</span></button>
+    <button type="button" class="card row bike-option" data-bike="2" style="width:100%;text-align:left"><span style="font-size:29px">🚲</span><span style="flex:1"><b>EcoMove E02</b><span class="muted" style="display:block">350 m · Praça Central</span></span><span class="pill">86% bateria</span></button>
+    <button type="button" class="card row bike-option" data-bike="3" style="width:100%;text-align:left"><span style="font-size:29px">🚲</span><span style="flex:1"><b>EcoMove E03</b><span class="muted" style="display:block">500 m · Rua Verde</span></span><span class="pill">74% bateria</span></button>
+   </div>
+   <div class="notice">Tarifa avulsa: R$ 1,50 de desbloqueio + R$ 0,40 por minuto.</div>
+  </section>
+
+  <section id="detail" class="hidden">
+   <button type="button" class="btn secondary" data-action="back-map">← Voltar ao mapa</button>
+   <div class="card" style="text-align:center">
+    <div class="bike-art">🚲</div><span class="pill">DISPONÍVEL PARA USO</span>
+    <h2 id="bikeName" style="margin-top:12px">EcoMove E01</h2><div class="muted" id="bikePlace">Estação Parque · 180 m</div>
+    <div class="grid"><div class="stat"><div class="muted">Bateria</div><b id="battery">92%</b></div><div class="stat"><div class="muted">Autonomia estimada</div><b id="range">35 km</b></div></div>
+    <div style="text-align:left"><b>Tarifa estimada</b><div class="price">R$ 1,50 + R$ 0,40/min</div><div class="muted">A cobrança considera o tempo de utilização.</div></div>
+    <button type="button" class="btn" id="unlockBtn">Desbloquear bicicleta</button>
+    <p class="muted">Verifique as condições de circulação e estacionamento antes de iniciar.</p>
+   </div>
+  </section>
+
+  <section id="plans" class="hidden">
+   <h1>Planos e tarifas</h1><p class="muted">Escolha a opção que combina com sua rotina.</p>
+   <div class="card"><div class="row"><b>Avulso</b><span class="pill">Flexível</span></div><div class="price">R$ 1,50</div><p class="muted">Desbloqueio + R$ 0,40 por minuto.</p><button type="button" class="btn secondary" data-plan="Avulso" data-value="R$ 1,50 + R$ 0,40/min">Selecionar plano</button></div>
+   <div class="card"><div class="row"><b>Passe diário</b><span class="pill">1 dia</span></div><div class="price">R$ 19,90</div><p class="muted">Acesso diário conforme condições do plano.</p><button type="button" class="btn secondary" data-plan="Passe diário" data-value="R$ 19,90">Selecionar plano</button></div>
+   <div class="card"><div class="row"><b>Mensal</b><span class="pill">Uso recorrente</span></div><div class="price">R$ 79,90</div><p class="muted">Plano mensal com minutos incluídos.</p><button type="button" class="btn secondary" data-plan="Mensal" data-value="R$ 79,90">Selecionar plano</button></div>
+   <div class="card"><b>Forma de pagamento</b><p class="muted" id="paymentSummary">Nenhuma forma selecionada</p><button type="button" class="btn secondary" id="paymentBtn">Gerenciar pagamento</button></div>
+  </section>
+
+  <section id="ride" class="hidden">
+   <div id="noRide" class="empty"><div class="symbol">🚲</div><h2>Nenhuma viagem ativa</h2><p class="muted">Escolha uma bicicleta disponível para começar seu trajeto.</p><button type="button" class="btn" data-action="back-map">Encontrar bicicleta</button></div>
+   <div id="activeRide" class="hidden">
+    <div class="row"><h2>Viagem em andamento</h2><span class="pill">● ATIVA</span></div>
+    <div class="card" style="text-align:center"><div class="bike-art">🚴</div><div class="muted">TEMPO DE VIAGEM</div><div id="timer" style="font-size:38px;font-weight:900;margin:8px">00:00</div>
+     <div class="grid"><div class="stat"><div class="muted">Distância</div><b id="distance">0,0 km</b></div><div class="stat"><div class="muted">Bateria</div><b id="rideBattery">92%</b></div></div>
+     <div class="muted" style="text-align:left;margin-bottom:7px">Nível de bateria</div><div class="progress"><span id="batteryBar" style="width:92%"></span></div>
+     <div class="muted" style="text-align:left;margin-top:12px">Bicicleta <b id="rideBikeName">EcoMove E01</b></div>
+     <button type="button" class="btn terra" id="finishBtn">Finalizar viagem</button>
+    </div>
+   </div>
+  </section>
+
+  <section id="profile" class="hidden">
+   <h1>Minha EcoMove</h1><p class="muted">Seus dados, viagens e benefícios.</p>
+   <div class="grid"><div class="stat"><div class="muted">Viagens</div><b id="tripCount" style="font-size:23px">2</b></div><div class="stat"><div class="muted">Distância total</div><b id="totalKm" style="font-size:23px">6,5 km</b></div></div>
+   <div class="card"><div class="row"><b>🌱 Impacto ambiental estimado</b><span class="pill">EcoMove</span></div><div class="price" id="impact">1,8 kg CO₂</div><div class="muted">Estimativa sujeita ao meio de transporte substituído e à metodologia de cálculo.</div></div>
+   <div class="card"><div class="row"><b>EcoCréditos</b><b id="creditBalance" style="color:var(--olive-dark)">120 EC</b></div><p class="muted">Créditos acumulados no programa de benefícios.</p><button type="button" class="btn secondary" id="benefitsBtn">Ver benefícios disponíveis</button></div>
+   <div class="card"><b>Formas de pagamento</b><p class="muted" id="profilePayment">Nenhuma forma selecionada</p><button type="button" class="btn secondary" id="profilePaymentBtn">Gerenciar pagamento</button></div>
+   <div class="row" style="margin:16px 0 5px"><b>Histórico de viagens</b><span class="muted" id="historyCount">2 registros</span></div>
+   <div id="historyList"><div class="card row"><span><b>Hoje</b><span class="muted" style="display:block">2,4 km · Estação Parque</span></span><b>R$ 2,46</b></div><div class="card row"><span><b>Ontem</b><span class="muted" style="display:block">4,1 km · Praça Central</span></span><b>R$ 3,74</b></div></div>
+   <button type="button" class="btn secondary" id="resetBtn">Redefinir dados da sessão</button>
+  </section>
+ </div>
+ <nav class="nav" aria-label="Navegação principal">
+  <button type="button" class="active" data-page="home" onclick="window.ecoMovePage('home')"><b>⌖</b>Mapa</button>
+  <button type="button" data-page="plans" onclick="window.ecoMovePage('plans')"><b>◇</b>Planos</button>
+  <button type="button" data-page="ride" onclick="window.ecoMovePage('ride')"><b>🚲</b>Viagem</button>
+  <button type="button" data-page="profile" onclick="window.ecoMovePage('profile')"><b>♧</b>Perfil</button>
+ </nav>
+ <footer>EcoMove · Mobilidade urbana sustentável</footer>
+</div>
+</main>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modalbox"><div class="modal-icon" id="modalIcon">🌿</div><h2 id="modalTitle">EcoMove</h2><p id="modalText" class="muted"></p><div id="modalContent"></div><button type="button" class="btn" id="modalAction">Continuar</button><button type="button" class="btn secondary" id="modalCancel">Cancelar</button></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const bikes={
+ 1:{name:"EcoMove E01",place:"Estação Parque · 180 m",battery:92,range:35},
+ 2:{name:"EcoMove E02",place:"Praça Central · 350 m",battery:86,range:31},
+ 3:{name:"EcoMove E03",place:"Rua Verde · 500 m",battery:74,range:27}
+};
+let selected=1,active=false,seconds=0,tripCount=2,totalKm=6.5,balance=120,history=[];
+let payment="Pix",currentPlan="Avulso",timerId=null;
+const $=id=>document.getElementById(id);
+function fmtMoney(v){return "R$ "+v.toFixed(2).replace(".",",")}
+function page(name){
+ const pages=["home","detail","plans","ride","profile"];
+ pages.forEach(p=>$(p).classList.toggle("hidden",p!==name));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ if(name==="ride")updateRideTab();
+}
+window.ecoMovePage=function(name){page(name);return false;};
+function updateRideTab(){
+ $("noRide").classList.toggle("hidden",active);
+ $("activeRide").classList.toggle("hidden",!active);
+}
+function selectBike(n){
+ selected=n;const b=bikes[n];
+ $("bikeName").textContent=b.name;$("bikePlace").textContent=b.place;
+ $("battery").textContent=b.battery+"%";$("range").textContent=b.range+" km";
+ page("detail");
+}
+function openModal(title,text,content,actionLabel,action,icon="🌿",cancelLabel="Cancelar"){
+ $("modalTitle").textContent=title;$("modalText").textContent=text;
+ $("modalContent").innerHTML=content||"";$("modalAction").textContent=actionLabel||"Continuar";
+ $("modalIcon").textContent=icon;$("modal").classList.remove("hidden");
+ $("modalAction").onclick=()=>{if(action)action();};
+ $("modalCancel").textContent=cancelLabel;
+ $("modalCancel").onclick=closeModal;
+}
+function closeModal(){$("modal").classList.add("hidden")}
+function startRide(){
+ active=true;seconds=0;
+ $("timer").textContent="00:00";$("distance").textContent="0,0 km";
+ $("rideBattery").textContent=bikes[selected].battery+"%";
+ $("batteryBar").style.width=bikes[selected].battery+"%";
+ $("rideBikeName").textContent=bikes[selected].name;
+ updateRideTab();page("ride");
+ if(timerId)clearInterval(timerId);
+ timerId=setInterval(()=>{
+  if(!active)return;
+  seconds+=1;
+  const mins=Math.floor(seconds/60),secs=seconds%60;
+  $("timer").textContent=String(mins).padStart(2,"0")+":"+String(secs).padStart(2,"0");
+  $("distance").textContent=(seconds/60*.35).toFixed(2).replace(".",",")+" km";
+  const battery=Math.max(5,bikes[selected].battery-Math.floor(seconds/60*.2));
+  $("rideBattery").textContent=battery+"%";$("batteryBar").style.width=battery+"%";
+ },1000);
+}
+function unlock(){
+ openModal("Desbloquear bicicleta","Confirme o código de identificação de "+bikes[selected].name+".",
+  '<div class="qr" aria-label="Código QR ilustrativo"></div><div class="pill">EM-'+String(selected).padStart(3,"0")+' · '+bikes[selected].name+'</div>',
+  "Confirmar desbloqueio",()=>{closeModal();startRide()},"▦","Voltar");
+}
+function finishRide(){
+ if(!active)return;
+ active=false;if(timerId){clearInterval(timerId);timerId=null}
+ const mins=Math.max(1,Math.ceil(seconds/60));
+ const distance=+(Math.max(.1,seconds/60*.35)).toFixed(2);
+ const price=1.5+mins*.4;
+ tripCount++;totalKm+=distance;balance+=10;
+ history.unshift({date:"Agora",distance,price,bike:bikes[selected].name});
+ renderProfile();
+ openModal("Viagem finalizada","Sua viagem foi concluída. Foram adicionados 10 EcoCréditos à sua conta.",
+  '<div class="card"><div class="muted">VALOR DA VIAGEM</div><div class="price">'+fmtMoney(price)+'</div><div class="muted">'+distance.toFixed(2).replace(".",",")+' km · '+mins+' min</div></div>',
+  "Ver meu histórico",()=>{closeModal();page("profile")} ,"🌱","Fechar");
+}
+function renderProfile(){
+ $("balance").textContent=balance+" EC";$("creditBalance").textContent=balance+" EC";
+ $("tripCount").textContent=tripCount;$("totalKm").textContent=totalKm.toFixed(1).replace(".",",")+" km";
+ $("impact").textContent=(1.8+Math.max(0,totalKm-6.5)*.12).toFixed(1).replace(".",",")+" kg CO₂";
+ $("historyCount").textContent=(history.length+2)+" registros";
+ $("profilePayment").textContent=payment;$("paymentSummary").textContent=payment;
+ const defaults='<div class="card row"><span><b>Hoje</b><span class="muted" style="display:block">2,4 km · Estação Parque</span></span><b>R$ 2,46</b></div><div class="card row"><span><b>Ontem</b><span class="muted" style="display:block">4,1 km · Praça Central</span></span><b>R$ 3,74</b></div>';
+ const dynamic=history.map(h=>'<div class="card row"><span><b>'+h.date+'</b><span class="muted" style="display:block">'+h.distance.toFixed(2).replace(".",",")+' km · '+h.bike+'</span></span><b>'+fmtMoney(h.price)+'</b></div>').join("");
+ $("historyList").innerHTML=dynamic+defaults;
+}
+function choosePayment(){
+ const options=["Pix","Cartão de crédito","Apple Pay / Google Pay"];
+ const content=options.map((v,i)=>'<label class="choice"><input type="radio" name="pay" value="'+v+'" '+(payment===v?"checked":"")+'> <span>'+["◇","▣","◉"][i]+'</span><span>'+v+'</span></label>').join("");
+ openModal("Forma de pagamento","Selecione como deseja pagar suas viagens.",content,"Salvar forma de pagamento",()=>{
+  const selectedPay=document.querySelector('input[name="pay"]:checked');
+  if(selectedPay){payment=selectedPay.value;renderProfile();closeModal();openModal("Pagamento atualizado","Sua forma de pagamento preferencial é "+payment+".","","Entendi",closeModal,"✓","Fechar")}
+ },"▣","Voltar");
+}
+function choosePlan(name,value){
+ openModal("Confirmar plano","Você selecionou o plano "+name+". Escolha a forma de pagamento para continuar.",
+  '<div class="card"><div class="muted">VALOR DO PLANO</div><div class="price">'+value+'</div></div><div class="muted" style="margin:8px 0">Forma de pagamento atual: <b>'+payment+'</b></div>',
+  "Confirmar seleção",()=>{currentPlan=name;closeModal();openModal("Plano selecionado","Seu plano atual é "+name+". A contratação foi registrada nesta sessão.","<div class=\"pill\">"+name.toUpperCase()+"</div>","Continuar",()=>{closeModal();page("profile")} ,"✓","Fechar");
+ },"◇","Voltar");
+}
+function showBenefits(){
+ openModal("Benefícios EcoMove","Seus EcoCréditos podem ser utilizados em benefícios de parceiros participantes.",
+  '<div class="card" style="text-align:left"><b>🌿 Mobilidade consciente</b><p class="muted">Acúmulo de créditos por viagens concluídas.</p></div><div class="card" style="text-align:left"><b>☕ Parceiros locais</b><p class="muted">Descontos e vantagens em estabelecimentos conveniados.</p></div><div class="card" style="text-align:left"><b>🎟️ Experiências</b><p class="muted">Benefícios e campanhas especiais.</p></div><div class="pill">Saldo: '+balance+' EC</div>',
+  "Entendi",closeModal,"🎁","Fechar");
+}
+function resetData(){
+ active=false;if(timerId){clearInterval(timerId);timerId=null}
+ seconds=0;tripCount=2;totalKm=6.5;balance=120;history=[];payment="Pix";currentPlan="Avulso";
+ renderProfile();closeModal();page("home");
+}
+document.addEventListener("click",function(event){
+ const nav=event.target.closest("[data-page]");
+ if(nav){event.preventDefault();page(nav.dataset.page);return;}
+ const bikeButton=event.target.closest("[data-bike]");
+ if(bikeButton){event.preventDefault();selectBike(Number(bikeButton.dataset.bike));return;}
+ const planButton=event.target.closest("[data-plan]");
+ if(planButton){event.preventDefault();choosePlan(planButton.dataset.plan,planButton.dataset.value);return;}
+ const backButton=event.target.closest("[data-action='back-map']");
+ if(backButton){event.preventDefault();page("home");return;}
+});
+
+
+$("unlockBtn").addEventListener("click",unlock);
+$("finishBtn").addEventListener("click",finishRide);
+$("paymentBtn").addEventListener("click",choosePayment);
+$("profilePaymentBtn").addEventListener("click",choosePayment);
+$("benefitsBtn").addEventListener("click",showBenefits);
+$("resetBtn").addEventListener("click",()=>openModal("Redefinir dados","Deseja restaurar os dados desta sessão?","", "Redefinir",resetData,"↻","Manter dados"));
+$("modalCancel").addEventListener("click",closeModal);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").classList.contains("hidden"))closeModal()});
+renderProfile();page("home");
+})();
+</script>
+</body>
+</html>
